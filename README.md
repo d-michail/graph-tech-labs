@@ -12,3 +12,8 @@ Graph Tech undergraduate course skeleton projects.
 Dept. of Informatics & Telematics
 Harokopio University of Athens
 
+## License
+
+Released under the MIT License, see [LICENSE](LICENSE). The vendored `Makefile.venv`
+files are from https://github.com/sio/Makefile.venv and remain under the
+Apache License 2.0, as stated in their headers.
