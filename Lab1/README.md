@@ -3,33 +3,41 @@
 
 ## Χρήση του κώδικα
 
-### Χειροκίνηση Εγκατάσταση
+Το notebook `graphs-intro-lab.ipynb` μπορεί να τρέξει είτε στο Google Colab είτε τοπικά
+σε ένα εικονικό περιβάλλον python (π.χ. με το VS Code).
 
-Χρησιμοποιήστε τον παρακάτω κώδικα για να φτιάξετε ένα εικονικό περιβάλλον python και 
-να ξεκινήσετε ένα jupyter notebook.
+### Google Colab
 
-```
-python3 -m venv graph-tech-labs
-source graph-tech-labs/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-pip install ipykernel
-python -m ipykernel install --user --name=graph-tech-labs
-jupyter-notebook ./graphs-intro-lab.ipynb
-```
+Ανοίξτε το notebook στο https://colab.research.google.com/ (File → Open notebook → GitHub
+ή Upload). Δεν χρειάζεται κάποια επιπλέον εγκατάσταση, το notebook εγκαθιστά ό,τι χρειάζεται.
 
 ### Χρήση με makefile
 
-Μπορείτε να τρέξετε με την χρήση του `makefile.`
+Μπορείτε να φτιάξετε το εικονικό περιβάλλον με την χρήση του `Makefile`.
 
- - Τρέξτε `make` για να φτιάξετε το εικονικό περιβάλλον.
- - Τρέξτε `make bash` για να ξεκινήσετε ένα bash μέσα στο εικονικό περιβάλλον
- - Τρέξτε `make clean` για να σβήσετε τα πάντα
+ - Τρέξτε `make` για να φτιάξετε το εικονικό περιβάλλον (`.venv`).
+ - Τρέξτε `make bash` για να ξεκινήσετε ένα bash μέσα στο εικονικό περιβάλλον.
+ - Τρέξτε `make clean` για να σβήσετε το εικονικό περιβάλλον.
 
-Άρα
+### Χειροκίνητη εγκατάσταση
+
+Χρησιμοποιήστε τις παρακάτω εντολές για να φτιάξετε το εικονικό περιβάλλον python.
 
 ```
-make bash 
-jupyter-notebook ./graphs-intro-lab.ipynb
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+python -m ipykernel install --user --name=graphs-intro-lab
 ```
 
+### Εκτέλεση
+
+Με το VS Code ανοίξτε τον φάκελο `Lab1`, ανοίξτε το notebook και επιλέξτε ως kernel το
+εικονικό περιβάλλον `.venv` (Select Kernel → Python Environments → `.venv`).
+
+Εναλλακτικά, μέσα στο εικονικό περιβάλλον τρέξτε
+
+```
+jupyter lab ./graphs-intro-lab.ipynb
+```
