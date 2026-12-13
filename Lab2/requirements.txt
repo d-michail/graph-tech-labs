@@ -6,5 +6,4 @@ numpy
 pandas
 ipykernel
 black
-nb_black
 tqdm

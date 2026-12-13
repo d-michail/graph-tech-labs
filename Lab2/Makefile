@@ -1,7 +1,7 @@
 .PHONY: all clean
 
 all: venv
-	$(VENV)/python -m ipykernel install --user --name=graph-tech-labs
+	$(VENV)/python -m ipykernel install --user --name=graphs-degrees-lab
 
 clean: clean-venv
 
