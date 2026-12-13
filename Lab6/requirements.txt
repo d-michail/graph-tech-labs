@@ -8,3 +8,6 @@ ipykernel
 black
 tqdm
 scikit-learn
+torch
+torch_geometric
+ipywidgets
