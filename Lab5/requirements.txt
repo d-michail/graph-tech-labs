@@ -3,3 +3,4 @@ torchvision
 jupyterlab
 matplotlib
 scikit-learn
+ipykernel
