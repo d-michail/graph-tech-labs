@@ -1,0 +1,10 @@
+networkx
+jupyterlab
+matplotlib
+scipy
+numpy
+pandas
+ipykernel
+black
+nb_black
+tqdm

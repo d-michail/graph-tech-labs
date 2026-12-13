@@ -1,0 +1,5 @@
+torch
+torchvision
+jupyterlab
+matplotlib
+scikit-learn

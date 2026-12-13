@@ -1,0 +1,11 @@
+networkx
+jupyterlab
+matplotlib
+scipy>=0.15.0
+numpy
+pandas
+ipykernel
+black
+tqdm
+scikit-learn
+karateclub
