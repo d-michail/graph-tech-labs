@@ -1,9 +1,10 @@
-out_degrees = np.array(out_degrees)
+def mle_gamma(x, kmin):
+    x = x[x >= kmin]
+    n = len(x)
+    gamma = 1 + n / np.sum(np.log(x / (kmin - 0.5)))
+    sigma = (gamma - 1) / np.sqrt(n)
+    return gamma, sigma
 
-k_net, P_net = ccdf(out_degrees)
 
-plt.loglog(k_net, P_net, "o", markersize=3)
-plt.title("CCDF of out-degrees")
-plt.xlabel("Out-degree k")
-plt.ylabel("P(K >= k)")
-plt.show()
+gamma, sigma = mle_gamma(syn, 10)
+print("gamma = {:.3f} +- {:.3f}".format(gamma, sigma))

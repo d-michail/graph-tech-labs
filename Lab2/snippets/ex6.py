@@ -1,8 +1,10 @@
-k, P = ccdf(syn)
+fit_net = powerlaw.Fit(out_degrees, discrete=True, verbose=False, parameter_ranges={"alpha": [1, 6]})
 
-poly = Polynomial.fit(np.log(k), np.log(P), deg=1)
-slope = poly.convert().coef[1]
+kmin = fit_net.power_law.xmin
+print("gamma = {:.3f} +- {:.3f}".format(fit_net.power_law.alpha, fit_net.power_law.sigma))
+print("kmin = {}, D = {:.4f}".format(kmin, fit_net.power_law.D))
+print("Fraction of vertices with degree >= kmin: {:.1%}".format(np.mean(out_degrees >= kmin)))
 
-# the CCDF has slope -(gamma - 1)
-gamma_ls_ccdf = 1 - slope
-print("Least squares on the CCDF: gamma = {:.3f}".format(gamma_ls_ccdf))
+for alt in ["exponential", "lognormal"]:
+    R, p = fit_net.distribution_compare("power_law", alt, normalized_ratio=True)
+    print("power law vs {}: R = {:.2f}, p = {:.3f}".format(alt, R, p))
